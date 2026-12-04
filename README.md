@@ -1,6 +1,6 @@
-# Netresearch Agent System Evals
+# Lufox Agent System Evals
 
-A benchmark that measures whether the Netresearch agent engineering stack
+A benchmark that measures whether the Lufox agent engineering stack
 shortens the path from a realistic, underspecified request to a defensible
 result — in agent time, tool calls and tokens — against the same model working
 bare. A frontier model finds most answers eventually; the stack exists to make
@@ -25,7 +25,7 @@ comparable over time.
 ## What the evidence covers
 
 Nine TYPO3 cases and two outside it — one Go library, one Python scripts
-repository — all Netresearch repositories, all under Claude Code, all judged by
+repository — all Lufox repositories, all under Claude Code, all judged by
 a model from the same family. Recorded results exist on two agent models, Opus
 and Haiku, and every figure names which. That supports statements about
 **this stack, in this context** and nothing wider, and the name of this
@@ -58,7 +58,7 @@ Where the gaps stand:
   ([issue #9](https://github.com/netresearch/agent-system-evals/issues/9),
   instrument failure 24.)
 
-Tracked as [issue #16](https://github.com/netresearch/agent-system-evals/issues/16).
+Tracked as [issue #16](https://github.com/lufox-digital/agent-system-evals/issues/16).
 
 ## Open Forward Reviews
 

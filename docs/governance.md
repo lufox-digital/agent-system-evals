@@ -227,5 +227,5 @@ It does not make the benchmark independent. Cases, rubric, fleets and analysis
 are written by the same people whose stack is under test, and the review rule
 above is the only structural check on that — currently unfilled. An external
 case review is
-[issue #16](https://github.com/netresearch/agent-system-evals/issues/16)'s
+[issue #16](https://github.com/lufox-digital/agent-system-evals/issues/16)'s
 neighbour and is not scheduled.

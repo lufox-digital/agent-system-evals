@@ -8,7 +8,7 @@ not an Open Forward Review, whatever else it may be worth.
 
 An Open Forward Review answers one question:
 
-> Does the Netresearch agent engineering stack shorten the path from a
+> Does the Lufox agent engineering stack shorten the path from a
 > realistic, deliberately underspecified request to a defensible result — in
 > agent time, tool calls and tokens — against the same model working bare?
 

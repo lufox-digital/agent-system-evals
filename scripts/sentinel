@@ -6,7 +6,7 @@
 
 Every published result here comes from Claude Code on claude-opus-5. That
 leaves one question open that no amount of care inside a single harness can
-answer: is this benchmark measuring the Netresearch agent system, or a
+answer: is this benchmark measuring the Lufox agent system, or a
 Claude-Code-specific integration of it?
 
 The sentinel answers it by holding everything constant except the harness. Two

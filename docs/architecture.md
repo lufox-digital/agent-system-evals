@@ -19,7 +19,7 @@
    │                                              │
    │   pinned environment                         │
    │   + pinned agent and model                   │
-   │   + pinned Netresearch skill fleet           │
+   │   + pinned Lufox skill fleet                 │
    │   + natural-language instruction             │
    │        ↓                                     │
    │   observable trajectory + artifacts          │
