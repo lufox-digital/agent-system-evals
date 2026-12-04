@@ -83,7 +83,7 @@ def usage(trial: Path) -> tuple[dict[str, int], int, dict]:
                         except json.JSONDecodeError:
                             arguments = {}
                     # Fleet-qualified. Skill names are not unique across
-                    # stacks: the Netresearch set and the TYPO3 Dev Companion
+                    # stacks: the Lufox set and the TYPO3 Dev Companion
                     # both ship one called `typo3-extension-upgrade`, for the
                     # same job and with different content. Keyed by name alone,
                     # a table would show two different skills as one row and

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Benchmark that measures whether the Netresearch stack shortens the path from an
+Benchmark that measures whether the Lufox stack shortens the path from an
 underspecified request to a defensible result — cost and time against the bare
 model — and sends what it finds back to the skill that owns it. One request, one
 cold start, one session per trial. Execution is

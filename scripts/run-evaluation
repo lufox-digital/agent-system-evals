@@ -151,7 +151,7 @@ def load_companion(name: str) -> tuple[Path, Path] | None:
 def load_agent_env(name: str) -> list[str]:
     """Environment the fleet gives the agent, as KEY=VALUE strings.
 
-    A stack is not only the skills it injects. The Netresearch setup includes a
+    A stack is not only the skills it injects. The Lufox setup includes a
     command-line toolchain — ripgrep, fd, jq, yq, ast-grep — and several of its
     skills are instructions for using exactly those. Installing the toolchain
     into every arm would answer a different question: what the skills add

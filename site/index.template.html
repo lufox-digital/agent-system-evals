@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Forward Reviews — Netresearch Agent System Evals</title>
-<meta name="description" content="Measuring whether the Netresearch agent engineering stack changes how an agent handles a realistic, underspecified request.">
+<title>Open Forward Reviews — Lufox Agent System Evals</title>
+<meta name="description" content="Measuring whether the Lufox agent engineering stack changes how an agent handles a realistic, underspecified request.">
 <style>
   :root {
     --nr-primary: #2F99A4;
@@ -100,7 +100,7 @@
 
 <header class="site">
   <div class="wrap">
-    <a href="https://www.netresearch.de/" aria-label="Netresearch DTT GmbH">
+    <a href="https://www.lufox.de/" aria-label="Lufox Digital GmbH">
 <svg
   viewBox="-75 -75 440 440"
   xmlns="http://www.w3.org/2000/svg"
@@ -119,7 +119,7 @@
   </g>
 </svg>
     </a>
-    <div class="org">Netresearch<span>Agent Engineering</span></div>
+    <div class="org">Lufox<span>Agent Engineering</span></div>
   </div>
 </header>
 
@@ -290,7 +290,7 @@ this project chose what counts as correct.</p>
     </tr>
   </thead>
   <tbody>
-    <tr><td>a resize lost when rendering (<a href="https://github.com/netresearch/t3x-rte_ckeditor_image/issues/863">reported here</a>)</td>
+    <tr><td>a resize lost when rendering (<a href="https://github.com/lufox-digital/t3x-rte_ckeditor_image/issues/863">reported here</a>)</td>
         <td class="num">0 of 3</td><td class="num">0 of 3</td><td class="num">0 of 3</td><td class="num">$0.45&ndash;0.72</td></tr>
     <tr><td>an event lost on the day the clocks change (<a href="https://github.com/derhansen/sf_event_mgt/issues/1219">reported here</a>)</td>
         <td class="num">2 of 6</td><td class="num">1 of 6</td><td class="num">0 of 6</td><td class="num">$0.49&ndash;0.64</td></tr>
@@ -365,7 +365,7 @@ the base model twice, and this one did not.</p>
 
 <h2>What is being measured</h2>
 
-<p class="lede">Whether an agent equipped with the Netresearch engineering stack takes a
+<p class="lede">Whether an agent equipped with the Lufox engineering stack takes a
 realistic, deliberately underspecified request and works out for itself what the job is —
 and what that equipment costs when it goes unused.</p>
 
@@ -563,7 +563,7 @@ case could.</p>
 <p>Counted over every equipped trial on record rather than over one series — every job on disk
 whose fleet resolves to at least one skill, across both models and every ablation, {{ totals.runs }}
 graded runs and the earlier ones besides. The counts are computed by
-<a href="https://github.com/netresearch/agent-system-evals/blob/main/scripts/invocation-census"><code>scripts/invocation-census</code></a>
+<a href="https://github.com/lufox-digital/agent-system-evals/blob/main/scripts/invocation-census"><code>scripts/invocation-census</code></a>
 at build time, because the hand-written version of this table was stale within a week.</p>
 
 <div class="scroll">
@@ -597,7 +597,7 @@ separate at a p a conventional threshold accepts. Routing was never the constrai
 the release row above reads 6 of 16 rather than 0 of 16: the two arms carried different fleets, and
 the sub-line under the count says which. Loading the skill did not make the work come out right,
 though — the mechanical check stayed at 0 of 6 on both sides.
-<a href="https://github.com/netresearch/agent-system-evals/blob/main/tasks/open/typo3-release-prep/RESULTS.md">The
+<a href="https://github.com/lufox-digital/agent-system-evals/blob/main/tasks/open/typo3-release-prep/RESULTS.md">The
 record</a>.</p>
 
 <p><strong>Sometimes it is there and described for a different job.</strong> The same release case
@@ -629,7 +629,7 @@ invocation was declared as the endpoint before the first trial of each.</p>
 <p>A description is not a bag of keywords. The same words, moved earlier, take this task from never
 routing to always routing — and unlike the first attempt the rewrite fits the skill repository's
 limits, so it ships.
-<a href="https://github.com/netresearch/agent-system-evals/blob/main/tasks/open/typo3-version-metadata-consistent/RESULTS.md">The
+<a href="https://github.com/lufox-digital/agent-system-evals/blob/main/tasks/open/typo3-version-metadata-consistent/RESULTS.md">The
 full record</a>, including what did <em>not</em> follow: the outcome is 3 of 6 on both arms.</p>
 
 <h3>What predicts whether a skill is reached</h3>
@@ -717,9 +717,9 @@ that; all six found the checkout.</p>
   three-three, and nothing measured here says why.
   <strong>Two things are established and filed against the skill:</strong> the fourth row above,
   untouched in 0 of 12 runs with or without help
-  (<a href="https://github.com/netresearch/github-release-skill/issues/93">#93</a>), and a status
+  (<a href="https://github.com/lufox-digital/github-release-skill/issues/93">#93</a>), and a status
   script that exits rather than reporting the half of its verdict it could still compute without a
-  forge token (<a href="https://github.com/netresearch/github-release-skill/issues/94">#94</a>).
+  forge token (<a href="https://github.com/lufox-digital/github-release-skill/issues/94">#94</a>).
 </div>
 
 <h3>Where the skill did fire, the direction is not the same</h3>
@@ -936,7 +936,7 @@ plausible numbers rather than errors — a leaked answer, a judge that scored ze
 computed, a floor under total failure, a probe that reported "nothing provisioned" for a
 configuration carrying thirteen skills, an aggregation that zeroed what its own docstring promised
 not to zero:
-<a href="https://github.com/netresearch/agent-system-evals/blob/main/docs/instrument-failures.md">docs/instrument-failures.md</a></p>
+<a href="https://github.com/lufox-digital/agent-system-evals/blob/main/docs/instrument-failures.md">docs/instrument-failures.md</a></p>
 
 <p>An external code review in August 2026 found five more, none of which any number could have
 revealed: three sat in files whose comments described the opposite of what the code did. Its four
@@ -944,7 +944,7 @@ blocking items are now closed — a validity state per trial so an infrastructur
 be read as a score, exact small-sample statistics with a primary endpoint declared before the run,
 randomisation at the level of the trial rather than the batch, and case expectations moved out of
 the public repository. Twelve further items remain
-<a href="https://github.com/netresearch/agent-system-evals/issues">open</a>.</p>
+<a href="https://github.com/lufox-digital/agent-system-evals/issues">open</a>.</p>
 
 <div class="note">
   <strong>The figures on this page predate all of that.</strong> They were produced by the
@@ -960,18 +960,18 @@ jobs rather than from the repository's current VERSION, which says what the tree
 what produced a number. A result names
 the version that produced it: a case added or retired makes earlier numbers measurements of a
 different benchmark, and a rubric change makes them comparable only after a regrade
-(<a href="https://github.com/netresearch/agent-system-evals/blob/main/docs/governance.md">docs/governance.md</a>).</p>
+(<a href="https://github.com/lufox-digital/agent-system-evals/blob/main/docs/governance.md">docs/governance.md</a>).</p>
 
 <p>Specification, cases, rubric and raw results:
-<a href="https://github.com/netresearch/agent-system-evals">github.com/netresearch/agent-system-evals</a></p>
+<a href="https://github.com/lufox-digital/agent-system-evals">github.com/lufox-digital/agent-system-evals</a></p>
 
 </main>
 
 
 <footer class="site">
   <div class="wrap">
-    <p><strong>Netresearch DTT GmbH</strong></p>
-    <p><a href="https://www.netresearch.de/">www.netresearch.de</a></p>
+    <p><strong>Lufox Digital GmbH</strong></p>
+    <p><a href="https://www.lufox.de/">www.lufox.de</a></p>
   </div>
 </footer>
 
