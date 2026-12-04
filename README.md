@@ -55,7 +55,7 @@ Where the gaps stand:
   record, 49 of 61 dimension rows contain at least one boundary trial. So a
   **2/3 against 3/3** row is inside the instrument's own step and has to be read
   as its per-trial scores; `scripts/analyze` marks such rows.
-  ([issue #9](https://github.com/netresearch/agent-system-evals/issues/9),
+  ([issue #9](https://github.com/lufox-digital/agent-system-evals/issues/9),
   instrument failure 24.)
 
 Tracked as [issue #16](https://github.com/lufox-digital/agent-system-evals/issues/16).
