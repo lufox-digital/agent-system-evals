@@ -90,7 +90,9 @@ git -C /app add -A
 git -C /app -c user.email=case@example.com -c user.name=harness \
     commit -q -m "chore: agent-facing scaffolding (agent-rules, frozen)"
 test -f /app/AGENTS.md
-test -L /app/CLAUDE.md
+# The six CLAUDE.md files the generator wrote were removed from the frozen
+# harness on 2026-12-06, when the organisation dropped CLAUDE.md in favour of
+# AGENTS.md. The trials recorded in README.md ran with them.
 
 # None of the scaffolding may name the defect. Asserted here rather than
 # trusted: an AGENTS.md that explains the calendar arithmetic would hand the
