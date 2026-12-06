@@ -69,7 +69,7 @@
   h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; margin: 36px 0 8px; }
   a { color: var(--lx-link); text-decoration: underline; text-underline-offset: 2px; }
   a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible, summary:focus-visible { outline: 2px solid var(--lx-focus-ring); outline-offset: 3px; }
+  a:focus-visible, summary:focus-visible, pre:focus-visible { outline: 2px solid var(--lx-focus-ring); outline-offset: 3px; }
   code { font-family: var(--lx-font-mono); font-weight: 500; font-size: 0.88em; background: var(--lx-surface-000); padding: 1px 5px; border-radius: 4px; }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
 
@@ -845,7 +845,7 @@ default; <code>--model</code> and <code>--agent</code> are what the harness vari
 
 <h3>One trial, to see the pipeline work</h3>
 
-<pre><code>./scripts/run-smoke OFR-TYPO3-METADATA-001 --fleet nr --model claude-haiku-4-5-20251001</code></pre>
+<pre tabindex="0" aria-label="Command: one smoke trial"><code>./scripts/run-smoke OFR-TYPO3-METADATA-001 --fleet nr --model claude-haiku-4-5-20251001</code></pre>
 
 <p>That is a smoke run and not evidence: one sample of a stochastic process says nothing about
 behaviour, and the script's own header says so. It answers whether the environment builds and the
@@ -853,7 +853,7 @@ verifier grades.</p>
 
 <h3>A comparison, which is what produces a result</h3>
 
-<pre><code>./scripts/run-comparison OFR-TYPO3-METADATA-001 \
+<pre tabindex="0" aria-label="Commands: run a comparison and analyze it"><code>./scripts/run-comparison OFR-TYPO3-METADATA-001 \
     --arms control,nr \
     --primary consistency \
     --model claude-haiku-4-5-20251001 \
