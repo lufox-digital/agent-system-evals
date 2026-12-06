@@ -34,8 +34,8 @@ this commit — a root `AGENTS.md`, five scoped ones, their `CLAUDE.md` and
 `GEMINI.md` symlinks — frozen into `environment/harness/` and applied at build
 time. Nothing else differs from the vanilla variant, and the build asserts it.
 The trials below ran with those eighteen files. The six `CLAUDE.md` symlinks
-were removed from the harness on 2026-12-06, when the organisation made
-`AGENTS.md` its only agent instruction file; a new run measures twelve files.
+were removed from the harness on 2026-12-06, when the organisation retired
+`CLAUDE.md` in favour of `AGENTS.md`; a new run measures twelve files.
 
 **Five of six trials read it**, mentioning `AGENTS.md` between 3 and 43 times.
 That distinguishes this experiment from every skill measurement here: a skill is
