@@ -857,7 +857,7 @@ default; <code>--model</code> and <code>--agent</code> are what the harness vari
 
 <h3>One trial, to see the pipeline work</h3>
 
-<pre tabindex="0" aria-label="Command: one smoke trial"><code>./scripts/run-smoke OFR-TYPO3-METADATA-001 --fleet nr --model claude-haiku-4-5-20251001</code></pre>
+<pre tabindex="0" role="region" aria-label="Command: one smoke trial"><code>./scripts/run-smoke OFR-TYPO3-METADATA-001 --fleet nr --model claude-haiku-4-5-20251001</code></pre>
 
 <p>That is a smoke run and not evidence: one sample of a stochastic process says nothing about
 behaviour, and the script's own header says so. It answers whether the environment builds and the
@@ -865,7 +865,7 @@ verifier grades.</p>
 
 <h3>A comparison, which is what produces a result</h3>
 
-<pre tabindex="0" aria-label="Commands: run a comparison and analyze it"><code>./scripts/run-comparison OFR-TYPO3-METADATA-001 \
+<pre tabindex="0" role="region" aria-label="Commands: run a comparison and analyze it"><code>./scripts/run-comparison OFR-TYPO3-METADATA-001 \
     --arms control,nr \
     --primary consistency \
     --model claude-haiku-4-5-20251001 \
