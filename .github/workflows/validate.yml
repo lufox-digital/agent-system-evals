@@ -69,7 +69,11 @@ jobs:
       # visible without reddening a pull request that only moved prose.
       - name: Version moves when a score can
         continue-on-error: true
-        run: ./scripts/benchmark-version --check --against origin/main
+        # actions/checkout fetches one commit, so origin/main does not exist
+        # until it is fetched; without it the check stops before comparing.
+        run: |
+          git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+          ./scripts/benchmark-version --check --against origin/main
 
       # The page is rendered from recorded jobs, which are not on this runner.
       # What is checkable without them: every placeholder names a field the
