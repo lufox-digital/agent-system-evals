@@ -57,6 +57,7 @@
     font-family: var(--lx-font-text);
     font-size: 18px;
     line-height: 1.6;
+    overflow-wrap: break-word;
   }
   h1, h2, h3 {
     font-family: var(--lx-font-display);
@@ -69,7 +70,7 @@
   h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; margin: 36px 0 8px; }
   a { color: var(--lx-link); text-decoration: underline; text-underline-offset: 2px; }
   a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible, summary:focus-visible, pre:focus-visible { outline: 2px solid var(--lx-focus-ring); outline-offset: 3px; }
+  a:focus-visible, summary:focus-visible, pre:focus-visible, .scroll[tabindex]:focus-visible { outline: 2px solid var(--lx-focus-ring); outline-offset: 3px; }
   code { font-family: var(--lx-font-mono); font-weight: 500; font-size: 0.88em; background: var(--lx-surface-000); padding: 1px 5px; border-radius: 4px; }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
 
@@ -139,7 +140,7 @@
   footer.site a:focus-visible { outline-color: #60A5FA; }
   footer.site p { margin: 4px 0; }
   footer.site .legal { color: #9A9DA4; margin-top: 12px; }
-  footer.site .legal a { color: #9A9DA4; margin-left: 16px; }
+  footer.site .legal a { color: #9A9DA4; margin-left: 16px; display: inline-block; }
   footer.site .legal a:hover { color: #60A5FA; }
 </style>
 </head>
@@ -407,6 +408,7 @@ under the hostname the project's own DDEV configuration declares. Not a bare che
 reads a running application has nothing to read in one, and a benchmark built on one measures how
 much a tool helps someone working in an environment nobody has.</p>
 
+<div class="scroll" tabindex="0" role="region" aria-label="Table: the configurations compared">
 <table>
   <tr><th>control</th><td>Claude Code on its own, provisioned with nothing</td></tr>
   <tr><th>nr</th><td>the Netresearch skill set — nine skills delivered</td></tr>
@@ -414,6 +416,7 @@ much a tool helps someone working in an environment nobody has.</p>
   <tr><th>dev-mcp</th><td>balatD/typo3-dev-mcp: its MCP server, no skills</td></tr>
   <tr><th>nr-full</th><td>the deployed Netresearch setup, thirteen skills plus its command-line toolchain</td></tr>
 </table>
+</div>
 
 <div class="note">
   <strong>Everything published before 19 August 2026 has been withdrawn.</strong> The agent's
