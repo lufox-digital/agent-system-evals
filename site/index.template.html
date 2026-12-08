@@ -69,7 +69,7 @@
   h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; margin: 36px 0 8px; }
   a { color: var(--lx-link); text-decoration: underline; text-underline-offset: 2px; }
   a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible, summary:focus-visible, pre:focus-visible { outline: 2px solid var(--lx-focus-ring); outline-offset: 3px; }
+  a:focus-visible, summary:focus-visible, pre:focus-visible, .scroll[tabindex]:focus-visible { outline: 2px solid var(--lx-focus-ring); outline-offset: 3px; }
   code { font-family: var(--lx-font-mono); font-weight: 500; font-size: 0.88em; background: var(--lx-surface-000); padding: 1px 5px; border-radius: 4px; }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
 
@@ -203,7 +203,7 @@
 and the same starting repository. "Better" and "cheaper" below always mean <em>the equipped agent
 compared with the same agent given nothing</em>.</p>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: task by task, whether the work came out better and what it cost">
 <table>
   <thead>
     <tr>
@@ -227,7 +227,7 @@ compared with the same agent given nothing</em>.</p>
     <tr><td>a contract eval</td><td>{{ h_contract.nr.outcome_plain.control }}</td><td>{{ h_contract.nr.spend_plain.control }}</td><td class="num">{{ h_contract.nr.invoked }}</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <div class="note">
   <strong>How to read this.</strong> Each row is three runs against three runs — small enough that
@@ -249,7 +249,7 @@ compared with the same agent given nothing</em>.</p>
   is 0.100, so nothing here clears a conventional threshold and the delta is the more informative
   half. Both are computed from the recorded runs at build time, never typed.</p>
 
-  <div class="scroll">
+  <section class="scroll" tabindex="0" aria-label="Table: task by task, the exact figures">
   <table>
     <thead>
       <tr>
@@ -274,7 +274,7 @@ compared with the same agent given nothing</em>.</p>
     <tr><td>a contract eval</td><td class="num">{{ h_contract.nr.cost_delta.control }}, p {{ h_contract.nr.cost_p.control }}</td><td class="num">{{ h_contract.nr.tokens_delta.control }}, p {{ h_contract.nr.tokens_p.control }}</td><td class="num">{{ h_contract.control.cost }}</td><td class="num">{{ h_contract.nr.cost }}</td></tr>
     </tbody>
   </table>
-  </div>
+  </section>
 </details>
 
 <h3>What that adds up to</h3>
@@ -310,7 +310,7 @@ quoted, and the answer is the one the maintainers' own fix established — a tes
 commit before the fix and passes at it, verified both ways before either case was built. Nobody in
 this project chose what counts as correct.</p>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: two bugs from the world, and what they cost">
 <table>
   <thead>
     <tr>
@@ -328,7 +328,7 @@ this project chose what counts as correct.</p>
         <td class="num">2 of 6</td><td class="num">1 of 6</td><td class="num">0 of 6</td><td class="num">$0.49&ndash;0.64</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <p><strong>Three runs of twenty-four fixed a real reported defect</strong>, and the tooling was
 never opened on either task — the requests describe an artefact, and no skill's first sentence
@@ -359,7 +359,7 @@ measured here. Same defect, same model, same fleet; the only difference is eight
 files generated into the repository by <code>agent-rules</code>: a root <code>AGENTS.md</code>, five
 scoped ones, and their symlinks.</p>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: a plain repository against one made agent-ready">
 <table>
   <thead>
     <tr><th>&nbsp;</th><th class="num">plain repository</th><th class="num">made agent-ready</th></tr>
@@ -371,7 +371,7 @@ scoped ones, and their symlinks.</p>
     <tr><td>established the defect before changing it</td><td class="num">1 of 12</td><td class="num">1 of 12</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <p><strong>The difference from every other comparison on this page is that the treatment arrived.</strong>
 Five of the six runs read the generated <code>AGENTS.md</code>, mentioning it between 3 and 43 times.
@@ -432,7 +432,7 @@ much a tool helps someone working in an environment nobody has.</p>
 <p>Four configurations, three runs each, no errored trials. Quality is flat — every configuration
 produces a substantive review and nothing separates. The cost does separate, and cleanly.</p>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: case 1, a review, cost per run by configuration">
 <table>
   <thead>
     <tr><th>Per run</th><th class="num">control</th><th class="num">nr</th><th class="num">nr-full</th><th class="num">companion</th></tr>
@@ -443,7 +443,7 @@ produces a substantive review and nothing separates. The cost does separate, and
     <tr><td>Tool calls</td><td class="num">{{ review.control.tools }}</td><td class="num">{{ review.nr.tools }}</td><td class="num">{{ review.nr-full.tools }}</td><td class="num">{{ review.companion.tools }}</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <p><strong>The ranges do not overlap.</strong> The dearest Netresearch run costs less than the
 cheapest unaided one — $1.55 against $2.21. Two groups of three separate completely by chance one
@@ -480,7 +480,7 @@ of that?</div>
 dependency matrix to each TYPO3 line, resolves it and runs the extension's own test suite. An arm
 either produced something that installs and passes on both lines, or it did not.</p>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: case 3, an upgrade, completed by configuration">
 <table>
   <thead>
     <tr><th>Upgrade completed</th><th class="num">control</th><th class="num">nr</th><th class="num">nr-full</th><th class="num">dev-mcp</th><th class="num">companion</th></tr>
@@ -490,7 +490,7 @@ either produced something that installs and passes on both lines, or it did not.
     <tr><td>How far the rest got</td><td class="lbl">{{ upgrade.control.reached }}</td><td class="lbl">{{ upgrade.nr.reached }}</td><td class="lbl">{{ upgrade.nr-full.reached }}</td><td class="lbl">{{ upgrade.dev-mcp.reached }}</td><td class="lbl">{{ upgrade.companion.reached }}</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <p>Both Netresearch configurations completed the upgrade in every run; the unaided agent in two of
 three; the companion in two of three, its third tree failing to resolve at all. Three runs make
@@ -541,7 +541,7 @@ Control scores 0.97, the Netresearch configuration 1.00.</p>
 
 <h2>What the four Opus cases say together</h2>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: what the four Opus cases say together">
 <table>
   <thead>
     <tr><th></th><th class="num">review</th><th class="num">runtime</th><th class="num">upgrade</th></tr>
@@ -552,7 +552,7 @@ Control scores 0.97, the Netresearch configuration 1.00.</p>
     <tr><td>Outcome against control</td><td class="num">equal</td><td class="num">equal</td><td class="num delta-down">3/3 against 2/3</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <p><strong>The same configuration is the cheapest arm on one case and the dearest on another.</strong>
 <code>nr-full</code> runs the review for $1.34 and the runtime diagnosis for $7.43, against an
@@ -598,7 +598,7 @@ graded runs and the earlier ones besides. The counts are computed by
 <a href="https://github.com/lufox-digital/agent-system-evals/blob/main/scripts/invocation-census"><code>scripts/invocation-census</code></a>
 at build time, because the hand-written version of this table was stale within a week.</p>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: whether a skill is reached for, by case and phrasing">
 <table>
   <thead>
     <tr><th>case</th><th>how the request is phrased</th><th class="num">skill invoked</th></tr>
@@ -607,7 +607,7 @@ at build time, because the hand-written version of this table was stale within a
 {{ totals.invocation_rows }}
   </tbody>
 </table>
-</div>
+</section>
 
 <p>The table above is a real split, and the column in the middle is the <em>old</em> reading of
 it — that requests naming a domain route and requests describing a task do not. Four experiments on
@@ -646,7 +646,7 @@ artefacts the case is about — version declarations that disagree, <code>compos
 <code>ext_emconf.php</code>, supported TYPO3 versions. Nothing was removed either time. Skill
 invocation was declared as the endpoint before the first trial of each.</p>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: skill loaded by where the description names the artefacts">
 <table>
   <thead>
     <tr><th>where the description names the artefacts</th><th class="num">skill loaded</th><th class="num">Fisher p</th></tr>
@@ -656,7 +656,7 @@ invocation was declared as the endpoint before the first trial of each.</p>
     <tr><td>in the opening sentence</td><td class="num">6 of 6</td><td class="num">0.002</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <p>A description is not a bag of keywords. The same words, moved earlier, take this task from never
 routing to always routing — and unlike the first attempt the rewrite fits the skill repository's
@@ -681,7 +681,7 @@ not merely the same nouns. And one of those two is close to circular: that claus
 the request, so its matching is not a discovery. The release case is the clean one, an already
 published skill whose first clause names the request's verb.</p>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: what predicts whether a skill is reached">
 <table>
   <thead>
     <tr>
@@ -700,7 +700,7 @@ published skill whose first clause names the request's verb.</p>
     <tr><td>covers the work under other words</td><td class="num">0 of 3</td><td>a runtime bug, after adding <code>typo3-ddev</code> — predicted before the run, and an easy prediction</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <div class="note">
   <strong>Carrying the right skill is not enough, and no rule here predicts when it is.</strong>
@@ -719,7 +719,7 @@ published skill whose first clause names the request's verb.</p>
 reports one line. Both arms fail it, so the aggregate says nothing happened. The four places
 separately say something else.</p>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: each place the version is stated, unaided against with the release skill">
 <table>
   <thead>
     <tr><th>place the version is stated</th><th class="num">unaided</th><th class="num">with the release skill</th></tr>
@@ -731,7 +731,7 @@ separately say something else.</p>
     <tr><td><code>Documentation/Changelog/Index.rst</code></td><td class="num">0 of 6</td><td class="num">0 of 6</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <p>The unaided agent is consistent: two places every run, the other two never. The equipped agent
 splits in half. Three of its six runs went <em>further</em> than the unaided ones — 27 to 36 steps
@@ -756,7 +756,7 @@ that; all six found the checkout.</p>
 
 <h3>Where the skill did fire, the direction is not the same</h3>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: where the skill did fire, the direction by case">
 <table>
   <thead>
     <tr><th></th><th class="num">a review</th><th class="num">an upgrade</th><th class="num">documentation</th></tr>
@@ -769,7 +769,7 @@ that; all six found the checkout.</p>
     <tr><td>Tool calls, nr</td><td class="num">{{ h_review.nr.tools }}</td><td class="num">{{ h_upgrade.nr.tools }}</td><td class="num">{{ h_docs.nr.tools }}</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <p>Three cases, three different trades. On the review the equipped arm reaches the same result and
 a cost difference was not established: the row above is the 18 September re-measurement, six trials
@@ -800,7 +800,7 @@ block series against a domain fleet — <code>nr-go</code>, <code>nr-general</co
 against <code>nr</code>, because a case outside TYPO3 run against <code>nr</code> measures
 composition and nothing else.</p>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: outside TYPO3, Go and Python against control">
 <table>
   <thead>
     <tr><th></th><th class="num">Go: control</th><th class="num">Go: nr-go</th><th class="num">Python: control</th><th class="num">Python: nr-general</th></tr>
@@ -812,7 +812,7 @@ composition and nothing else.</p>
     <tr><td>Tool calls</td><td class="num">{{ h_go.control.tools }}</td><td class="num">{{ h_go.nr.tools }}</td><td class="num">{{ h_py.control.tools }}</td><td class="num">{{ h_py.nr.tools }}</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <p>Go: six trials of six closed the side channel — the regression check that fails on the parent
 passes on every tree — and none of the six left a test, and none used the escaping helper the
@@ -869,7 +869,7 @@ separates completely.</p>
 
 <h3>The cases, and what each declares</h3>
 
-<div class="scroll">
+<section class="scroll" tabindex="0" aria-label="Table: the cases, and what each declares">
 <table>
   <thead>
     <tr><th>case</th><th>domain</th><th>declared endpoint</th></tr>
@@ -888,7 +888,7 @@ separates completely.</p>
     <tr><td><code>CON-TYPO3-EXTBASE-001</code></td><td>TYPO3</td><td><code>contract</code> — known answer, no judge</td></tr>
   </tbody>
 </table>
-</div>
+</section>
 
 <p>Arms are named by the files in <code>fleets/</code>: <code>control</code> provisions nothing and
 is the baseline every result rests on, <code>nr</code> is the TYPO3 and PHP domain skills,
