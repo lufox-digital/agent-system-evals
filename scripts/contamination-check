@@ -67,9 +67,7 @@ def fleet_skills(name: str) -> list[tuple[str, str]]:
         fleet = fleet_lib.read(name)
     except fleet_lib.FleetError as exc:
         sys.exit(str(exc))
-    return [
-        (skill_names.current(s["repo"]), s["ref"]) for s in (fleet.get("skills") or [])
-    ]
+    return [(s["repo"], s["ref"]) for s in (fleet.get("skills") or [])]
 
 
 def expectations(case_id: str) -> str | None:
@@ -352,7 +350,7 @@ def main() -> int:
     for repo, ref in skills:
         try:
             files = fetch_skill(repo, ref)
-            fetched.add((repo, ref))
+            fetched.add((skill_names.current(repo), ref))
         except Exception as exc:  # noqa: BLE001
             # An unreachable skill is an unchecked skill. Reporting this as a
             # pass would be the worst outcome: silence that reads as safety.
@@ -364,7 +362,7 @@ def main() -> int:
             for marker in case_markers_list:
                 for path, text in files:
                     if marker.lower() in text.lower():
-                        key = (case_id, repo, ref, path, marker)
+                        key = (case_id, skill_names.current(repo), ref, path, marker)
                         if key in decisions:
                             used.add(key)
                             accepted.append(

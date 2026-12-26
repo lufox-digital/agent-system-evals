@@ -99,6 +99,40 @@ def test_a_decision_under_the_former_name_still_counts():
     assert {repo.split("/")[0] for repo, _ in check.fleet_skills("nr")} <= owners
 
 
+def test_the_scan_loads_the_address_that_the_run_uses(monkeypatch, capsys):
+    """Harbor gets the manifest's spelling, so another address proves nothing."""
+    check = load("contamination-check")
+    case, _, ref, path, marker = next(iter(check.case_decisions()))
+    former = "netresearch/typo3-testing-skill"
+    skill = skill_names.current(former)
+    fetched = []
+
+    def fetch(repo, ref):
+        fetched.append(repo)
+        return [(path, f"a line with {marker}")]
+
+    monkeypatch.setattr(check, "fleet_skills", lambda name: [(former, ref)])
+    monkeypatch.setattr(check, "fetch_skill", fetch)
+    monkeypatch.setattr(check, "case_markers", lambda: {case: [marker]})
+    monkeypatch.setattr(
+        check, "case_decisions", lambda: {(case, skill, ref, path, marker): "judged"}
+    )
+    monkeypatch.setattr(sys, "argv", ["contamination-check"])
+    assert not check.main()
+    assert fetched == [former]
+
+
+def test_two_jobs_of_one_arm_still_need_the_same_task(capsys):
+    """Equal skills admit a pair to one arm; another task keeps it out."""
+    compare = load("compare")
+    old, new = recorded(), renamed(recorded())
+    compare.check_comparable(old, new, placebo=True, quiet=True)
+    new["comparison"]["task_digest"] = "another task"
+    with pytest.raises(SystemExit):
+        compare.check_comparable(old, new, placebo=True, quiet=True)
+    assert "task_digest" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize(
     "name",
     [

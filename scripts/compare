@@ -262,13 +262,12 @@ def check_comparable(
                     file=sys.stderr,
                 )
                 sys.exit(2)
-            if quiet:
-                return
-            print(
-                "placebo comparison: identical provision on both sides. Any "
-                "dimension that moves here moves without a cause, and is the "
-                "scale on which a real difference has to be read."
-            )
+            if not quiet:
+                print(
+                    "placebo comparison: identical provision on both sides. Any "
+                    "dimension that moves here moves without a cause, and is the "
+                    "scale on which a real difference has to be read."
+                )
         elif (
             variable == "fleet"
             and not differences
