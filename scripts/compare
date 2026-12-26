@@ -166,29 +166,6 @@ VARIABLES = {
 }
 
 
-def same_provision(a: dict, b: dict) -> bool:
-    """Did both arms get the same stack?
-
-    The digest covers the skills' cache paths, and those name the organisation.
-    Two runs of the same commits, one from before the rename, differ there and
-    nowhere else, so unequal digests are checked against the provision itself.
-    """
-    if a.get("provision_digest") == b.get("provision_digest"):
-        return True
-    pa, pb = a.get("provision"), b.get("provision")
-    if not pa or not pb:
-        return False
-
-    def normalised(provision: dict) -> dict:
-        skills = provision.get("skills") or []
-        return {
-            **provision,
-            "skills": sorted(skill_names.current(entry) for entry in skills),
-        }
-
-    return normalised(pa) == normalised(pb)
-
-
 def check_comparable(
     a: dict, b: dict, placebo: bool = False, variable: str = "fleet",
     quiet: bool = False,
@@ -275,7 +252,7 @@ def check_comparable(
             for field in checked
             if fa.get(field) != fb.get(field)
         ]
-        provision_matches = same_provision(a, b)
+        provision_matches = skill_names.same_provision(a, b)
         if placebo:
             if not provision_matches:
                 print(

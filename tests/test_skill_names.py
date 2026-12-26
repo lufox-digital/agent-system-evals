@@ -59,6 +59,16 @@ def test_an_old_and_a_new_result_with_the_same_skills_are_one_stack(capsys):
     compare.check_comparable(old, new, placebo=True)
 
 
+def test_analyze_refuses_an_old_and_a_new_result_with_the_same_skills():
+    """Read as two fleets, they would report an effect where nothing changed."""
+    analyze = load("analyze")
+    old, new = recorded(), renamed(recorded())
+    with pytest.raises(SystemExit, match="same provision digest"):
+        analyze.check_comparable(old, new, variable="fleet", label="old vs new")
+    new["provision"]["skills"][0] += "-moved"
+    analyze.check_comparable(old, new, variable="fleet", label="old vs new")
+
+
 def test_another_commit_is_still_another_stack(capsys):
     compare = load("compare")
     old, new = recorded(), renamed(recorded())
@@ -96,6 +106,8 @@ def test_a_decision_under_the_former_name_still_counts():
         "x-netresearch/a-skill",
         "netresearch-x/a-skill",
         "a@/cache/skills/gitlab.example/netresearch/a-skill/abc",
+        "org/a-skill@experiment/github.com/netresearch/fix",
+        "org/a-skill@netresearch/fix",
     ],
 )
 def test_other_names_stay_as_they_are(name):
