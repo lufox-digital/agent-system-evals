@@ -46,6 +46,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
 import fleets as fleet_lib  # noqa: E402
+import skill_names  # noqa: E402
 
 # Extensions worth reading. Skills are prose and configuration; a hit inside a
 # binary is not a learning anyone wrote.
@@ -279,7 +280,7 @@ def case_decisions() -> dict[tuple[str, str, str, str, str], str]:
                 )
             key = (
                 case_id,
-                entry["skill"],
+                skill_names.current(entry["skill"]),
                 entry["ref"],
                 entry["path"],
                 entry["marker"],
@@ -349,7 +350,7 @@ def main() -> int:
     for repo, ref in skills:
         try:
             files = fetch_skill(repo, ref)
-            fetched.add((repo, ref))
+            fetched.add((skill_names.current(repo), ref))
         except Exception as exc:  # noqa: BLE001
             # An unreachable skill is an unchecked skill. Reporting this as a
             # pass would be the worst outcome: silence that reads as safety.
@@ -361,7 +362,7 @@ def main() -> int:
             for marker in case_markers_list:
                 for path, text in files:
                     if marker.lower() in text.lower():
-                        key = (case_id, repo, ref, path, marker)
+                        key = (case_id, skill_names.current(repo), ref, path, marker)
                         if key in decisions:
                             used.add(key)
                             accepted.append(

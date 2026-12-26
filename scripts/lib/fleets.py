@@ -15,7 +15,7 @@ fleet states the difference and inherits the rest:
     name: nr-minus-conformance
     derives_from: nr
     without:
-      - netresearch/typo3-conformance-skill
+      - lufox-digital/typo3-conformance-skill
 
 `without` names repositories to drop; `only` names the ones to keep. Anything
 else — companion, MCP server, environment, `min_typo3_line` — is inherited and

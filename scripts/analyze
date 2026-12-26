@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
 
 import cases  # noqa: E402
+import skill_names  # noqa: E402
 import stats  # noqa: E402
 import validity  # noqa: E402
 from dimensions import met_threshold, order  # noqa: E402
@@ -77,7 +78,7 @@ def check_comparable(a: dict, b: dict, variable: str, label: str) -> None:
             )
     elif variable == "repository":
         fields.remove("case_id")
-    elif a.get("provision_digest") == b.get("provision_digest"):
+    elif skill_names.same_provision(a, b):
         sys.exit(
             f"{label}: same provision digest — nothing that is supposed to "
             f"differ does. Use scripts/compare --placebo to measure the "

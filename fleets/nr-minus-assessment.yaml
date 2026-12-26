@@ -10,4 +10,4 @@ name: nr-minus-assessment
 description: The Netresearch fleet with the assessment (routing) skill removed
 derives_from: nr
 without:
-  - netresearch/automated-assessment-skill
+  - lufox-digital/automated-assessment-skill

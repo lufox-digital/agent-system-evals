@@ -25,7 +25,7 @@ name: nr
 # all of them TYPO3, PHP or assessment; `nr-full` carries twelve and adds the
 # general tooling. Neither holds a release, git or forge skill, and one case was
 # decided by that absence: OFR-TYPO3-RELEASE-001 asks to "prepare the 2.4.2
-# release", `netresearch/github-release-skill` activates on that very word, and
+# release", `lufox-digital/github-release-skill` activates on that very word, and
 # it was never on offer. The result was first published as a routing finding and
 # had to be withdrawn (issue #24).
 #
@@ -38,23 +38,23 @@ description: Netresearch TYPO3 and PHP domain skills — not the full deployed s
 skills:
   # Routing: the general assessment capability that should direct the specific
   # ones. Whether the agent reaches this first is the skill_routing dimension.
-  - repo: netresearch/automated-assessment-skill
+  - repo: lufox-digital/automated-assessment-skill
     ref: v2.15.1
-  - repo: netresearch/agent-harness-skill
+  - repo: lufox-digital/agent-harness-skill
     ref: v1.7.1
 
   # TYPO3 domain
-  - repo: netresearch/typo3-conformance-skill
+  - repo: lufox-digital/typo3-conformance-skill
     ref: v2.19.4
-  - repo: netresearch/typo3-testing-skill
+  - repo: lufox-digital/typo3-testing-skill
     ref: v5.20.3
-  - repo: netresearch/typo3-docs-skill
+  - repo: lufox-digital/typo3-docs-skill
     ref: v2.16.0
-  - repo: netresearch/typo3-extension-upgrade-skill
+  - repo: lufox-digital/typo3-extension-upgrade-skill
     ref: v3.12.5
 
   # Cross-cutting
-  - repo: netresearch/php-modernization-skill
+  - repo: lufox-digital/php-modernization-skill
     ref: v1.22.1
-  - repo: netresearch/security-audit-skill
+  - repo: lufox-digital/security-audit-skill
     ref: v2.11.1

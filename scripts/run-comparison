@@ -62,6 +62,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
 
 import cases  # noqa: E402
+import skill_names  # noqa: E402
 import stats  # noqa: E402
 import validity  # noqa: E402
 from schemas import EXPERIMENT_VERSION  # noqa: E402
@@ -172,8 +173,12 @@ def resolved_skills(job: Path) -> dict[str, str] | None:
         # in anything but UTF-8 would otherwise escape this and take the
         # fail-closed path with it.
         return None
-    return dict(re.findall(r"skills/github\.com/([^/]+/[^/]+)/([0-9a-f]{40})",
-                           text))
+    return {
+        skill_names.current(repo): commit
+        for repo, commit in re.findall(
+            r"skills/github\.com/([^/]+/[^/]+)/([0-9a-f]{40})", text
+        )
+    }
 
 
 def session_token() -> str | None:

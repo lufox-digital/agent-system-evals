@@ -37,40 +37,40 @@ env:
 skills:
   # Routing: the general assessment capability that should direct the specific
   # ones. Whether the agent reaches this first is the skill_routing dimension.
-  - repo: netresearch/automated-assessment-skill
+  - repo: lufox-digital/automated-assessment-skill
     ref: v2.15.1
-  - repo: netresearch/agent-harness-skill
+  - repo: lufox-digital/agent-harness-skill
     ref: v1.7.1
 
   # TYPO3 domain
-  - repo: netresearch/typo3-conformance-skill
+  - repo: lufox-digital/typo3-conformance-skill
     ref: v2.19.4
-  - repo: netresearch/typo3-testing-skill
+  - repo: lufox-digital/typo3-testing-skill
     ref: v5.20.3
-  - repo: netresearch/typo3-docs-skill
+  - repo: lufox-digital/typo3-docs-skill
     ref: v2.16.0
-  - repo: netresearch/typo3-extension-upgrade-skill
+  - repo: lufox-digital/typo3-extension-upgrade-skill
     ref: v3.12.5
   # Missing from `nr`, and the omission that mattered: this one is about
   # operating a running TYPO3 instance, which is what the runtime case is.
-  - repo: netresearch/typo3-ddev-skill
+  - repo: lufox-digital/typo3-ddev-skill
     ref: v1.22.1
 
   # Cross-cutting
-  - repo: netresearch/php-modernization-skill
+  - repo: lufox-digital/php-modernization-skill
     ref: v1.22.1
-  - repo: netresearch/security-audit-skill
+  - repo: lufox-digital/security-audit-skill
     ref: v2.11.1
 
   # General tooling. These are the skills the toolchain above serves, and the
   # reason the two cannot be separated: data-tools states outright that its
   # commands replace grep and sed on structured formats, which is most of what
   # an agent does to a TYPO3 configuration.
-  - repo: netresearch/file-search-skill
+  - repo: lufox-digital/file-search-skill
     ref: v1.8.0
-  - repo: netresearch/data-tools-skill
+  - repo: lufox-digital/data-tools-skill
     ref: v1.8.0
-  - repo: netresearch/cli-tools-skill
+  - repo: lufox-digital/cli-tools-skill
     ref: v1.9.1
 
 # Deliberately absent, with reasons rather than silence:

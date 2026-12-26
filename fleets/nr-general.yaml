@@ -18,9 +18,9 @@ name: nr-general
 description: The routing, harness and security skills of nr, without the TYPO3 and PHP ones
 
 skills:
-  - repo: netresearch/automated-assessment-skill
+  - repo: lufox-digital/automated-assessment-skill
     ref: v2.15.1
-  - repo: netresearch/agent-harness-skill
+  - repo: lufox-digital/agent-harness-skill
     ref: v1.7.1
-  - repo: netresearch/security-audit-skill
+  - repo: lufox-digital/security-audit-skill
     ref: v2.11.1

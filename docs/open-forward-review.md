@@ -194,7 +194,7 @@ inherits the rest:
 name: nr-minus-conformance
 derives_from: nr
 without:
-  - netresearch/typo3-conformance-skill
+  - lufox-digital/typo3-conformance-skill
 ```
 
 Derived rather than copied on purpose. A copy still names the parent's old skill

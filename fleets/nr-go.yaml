@@ -14,11 +14,11 @@ name: nr-go
 description: nr-general plus go-development, for a case in Go
 
 skills:
-  - repo: netresearch/automated-assessment-skill
+  - repo: lufox-digital/automated-assessment-skill
     ref: v2.15.1
-  - repo: netresearch/agent-harness-skill
+  - repo: lufox-digital/agent-harness-skill
     ref: v1.7.1
-  - repo: netresearch/security-audit-skill
+  - repo: lufox-digital/security-audit-skill
     ref: v2.11.1
-  - repo: netresearch/go-development-skill
+  - repo: lufox-digital/go-development-skill
     ref: v1.14.0
