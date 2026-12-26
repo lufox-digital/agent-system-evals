@@ -19,5 +19,5 @@ description: nr plus typo3-ddev — an out-of-sample test of the opening-clause 
 
 derives_from: nr
 add:
-  - repo: netresearch/typo3-ddev-skill
+  - repo: lufox-digital/typo3-ddev-skill
     ref: v1.22.2

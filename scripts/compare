@@ -32,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import cases  # noqa: E402
+import skill_names  # noqa: E402
 import validity  # noqa: E402
 from dimensions import met_threshold, order  # noqa: E402
 
@@ -165,6 +166,29 @@ VARIABLES = {
 }
 
 
+def same_provision(a: dict, b: dict) -> bool:
+    """Did both arms get the same stack?
+
+    The digest covers the skills' cache paths, and those name the organisation.
+    Two runs of the same commits, one from before the rename, differ there and
+    nowhere else, so unequal digests are checked against the provision itself.
+    """
+    if a.get("provision_digest") == b.get("provision_digest"):
+        return True
+    pa, pb = a.get("provision"), b.get("provision")
+    if not pa or not pb:
+        return False
+
+    def normalised(provision: dict) -> dict:
+        skills = provision.get("skills") or []
+        return {
+            **provision,
+            "skills": sorted(skill_names.current(entry) for entry in skills),
+        }
+
+    return normalised(pa) == normalised(pb)
+
+
 def check_comparable(
     a: dict, b: dict, placebo: bool = False, variable: str = "fleet",
     quiet: bool = False,
@@ -251,9 +275,9 @@ def check_comparable(
             for field in checked
             if fa.get(field) != fb.get(field)
         ]
-        same_provision = a.get("provision_digest") == b.get("provision_digest")
+        provision_matches = same_provision(a, b)
         if placebo:
-            if not same_provision:
+            if not provision_matches:
                 print(
                     "--placebo compares an arm against itself, but these two "
                     "runs have different provision digests. Drop the flag: this "
@@ -272,7 +296,7 @@ def check_comparable(
             variable == "fleet"
             and not differences
             and not pair
-            and same_provision
+            and provision_matches
         ):
             # Only where the fleet is the declared variable. In a model or a
             # repository comparison an identical provision is the point — the

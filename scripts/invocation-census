@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
 
 import fleets  # noqa: E402
+import skill_names  # noqa: E402
 
 INVOKE = ("skill", "invokeskill")
 
@@ -62,10 +63,10 @@ def arm_name(recorded: dict) -> str:
     if not requested:
         return fleet
     try:
-        current = set(fleets.skill_refs(fleet))
+        current = {skill_names.current(entry) for entry in fleets.skill_refs(fleet)}
     except Exception:
         return fleet
-    differing = sorted(set(requested) - current)
+    differing = sorted({skill_names.current(entry) for entry in requested} - current)
     if not differing:
         return fleet
     refs = ", ".join(entry.split("@", 1)[-1] for entry in differing)

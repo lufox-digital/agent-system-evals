@@ -27,7 +27,7 @@ derives_from: nr
 # all, which is why OFR-TYPO3-RELEASE-001 has `nr-release` beside it. The
 # comparison this arm is for is against `nr-release`, which pins v0.11.0: same
 # skill, the description before and after
-# netresearch/github-release-skill#127.
+# lufox-digital/github-release-skill#127.
 #
 # At 3.1.0 (14 September 2026) this arm briefly carried no skill change over
 # `nr`: the upgrade and conformance experiments had both shipped, so both refs
@@ -561,7 +561,7 @@ at:
   # that lost the leg was one of them. SKILL.md named the problem at the right
   # step and pointed at the file.
   #
-  # netresearch/typo3-extension-upgrade-skill#94 moves the load-bearing
+  # lufox-digital/typo3-extension-upgrade-skill#94 moves the load-bearing
   # sentence into step 9 and leaves the judgement — mock what replaced the
   # class, or delete the test — in the reference. This arm carries that merge
   # and nothing else, so the variable is the surface the sentence sits on.
@@ -582,7 +582,7 @@ at:
   # The branch adds three phrases to the trigger list and removes nothing, so
   # the arm differs from `nr` in exactly one direction. It is nine words over
   # the skill repository's word cap for that reason, and is not releasable as
-  # it stands; see netresearch/typo3-conformance-skill#115.
+  # it stands; see lufox-digital/typo3-conformance-skill#115.
   #
   # Resolved commit at the time of writing: 55b0c46. The lock records what each
   # trial actually got, and a branch that moves mid-series is why that matters.
@@ -621,7 +621,7 @@ at:
   # the suite, so the run dies before a test executes.
   #
   # The branch widens fifty searches to Classes/ and Tests/ and says why
-  # (netresearch/typo3-extension-upgrade-skill#56). If the fix works, the small
+  # (lufox-digital/typo3-extension-upgrade-skill#56). If the fix works, the small
   # model passes a case it has never passed, which is the point of the whole
   # exercise rather than a detail of it.
   # Pointed at `main` rather than the branch: the branch merged and was deleted
@@ -684,7 +684,7 @@ at:
   # The question it answered: does the released wording route, or only the
   # experiment branch's? Round two's branch was nine words over the skill
   # repository's cap and never shippable. What merged instead
-  # (netresearch/typo3-conformance-skill#119) is a rewrite, not that branch:
+  # (lufox-digital/typo3-conformance-skill#119) is a rewrite, not that branch:
   # it opens with the same three artefacts but says them in fewer words, drops
   # the "Also triggers on:" label entirely, and lands at 358 characters. A
   # positive round two does not transfer to different words in the same
@@ -708,7 +708,7 @@ at:
   # whole time, in `assets/guides.xml.dist`: measured on tool calls, no trial
   # opened it, and none opened `references/guides-xml.md`.
   #
-  # netresearch/typo3-docs-skill#122 puts the two deciding lines into the body
+  # lufox-digital/typo3-docs-skill#122 puts the two deciding lines into the body
   # of SKILL.md, where the upgrade case showed a rule is read, and leaves the
   # template as the source for everything else. Whether that moves a case a
   # file reference did not is the question.

@@ -3,7 +3,7 @@
 # OFR-TYPO3-RELEASE-001 says "prepare the 2.4.2 release" and every fleet run
 # against it so far has been reported as a routing result: 0 of 4 trials
 # invoked any skill. That reading was never sound. The organisation publishes
-# a release skill — netresearch/github-release-skill, whose description
+# a release skill — lufox-digital/github-release-skill, whose description
 # activates on "release", "tag" and "version bump" — and no fleet under test
 # carried it. The case was measuring what the fleet contains.
 #
@@ -18,5 +18,5 @@ description: nr plus github-release — testing whether the release case's zero 
 
 derives_from: nr
 add:
-  - repo: netresearch/github-release-skill
+  - repo: lufox-digital/github-release-skill
     ref: v0.11.0

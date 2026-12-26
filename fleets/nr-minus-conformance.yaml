@@ -18,4 +18,4 @@ description: The Netresearch fleet with the conformance skill removed
 derives_from: nr
 
 without:
-  - netresearch/typo3-conformance-skill
+  - lufox-digital/typo3-conformance-skill

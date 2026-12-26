@@ -132,7 +132,7 @@ def test_the_resolution_records_what_was_ablated(declare):
 def test_the_committed_ablation_removes_exactly_one_skill():
     base = {s["repo"] for s in fleets.read("nr")["skills"]}
     ablated = {s["repo"] for s in fleets.read("nr-minus-conformance")["skills"]}
-    assert base - ablated == {"netresearch/typo3-conformance-skill"}
+    assert base - ablated == {"lufox-digital/typo3-conformance-skill"}
 
 
 def test_every_committed_fleet_resolves():

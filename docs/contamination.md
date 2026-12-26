@@ -59,7 +59,7 @@ place to keep the outcome. A hit judged a learning is recorded in the case's
 with the reason:
 
 ```yaml
-- skill: netresearch/typo3-testing-skill
+- skill: lufox-digital/typo3-testing-skill
   ref: v5.20.0
   path: typo3-testing-skill-5.20.0/skills/typo3-testing/references/functional-test-patterns.md
   marker: netresearch/contexts

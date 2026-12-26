@@ -46,6 +46,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "lib"))
 import fleets as fleet_lib  # noqa: E402
+import skill_names  # noqa: E402
 
 # Extensions worth reading. Skills are prose and configuration; a hit inside a
 # binary is not a learning anyone wrote.
@@ -66,7 +67,9 @@ def fleet_skills(name: str) -> list[tuple[str, str]]:
         fleet = fleet_lib.read(name)
     except fleet_lib.FleetError as exc:
         sys.exit(str(exc))
-    return [(s["repo"], s["ref"]) for s in (fleet.get("skills") or [])]
+    return [
+        (skill_names.current(s["repo"]), s["ref"]) for s in (fleet.get("skills") or [])
+    ]
 
 
 def expectations(case_id: str) -> str | None:
@@ -279,7 +282,7 @@ def case_decisions() -> dict[tuple[str, str, str, str, str], str]:
                 )
             key = (
                 case_id,
-                entry["skill"],
+                skill_names.current(entry["skill"]),
                 entry["ref"],
                 entry["path"],
                 entry["marker"],

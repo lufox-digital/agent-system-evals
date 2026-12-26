@@ -86,8 +86,9 @@ def test_a_moved_ref_is_caught_by_comparing_locks(tmp_path):
         + "b" * 40 + '/skills"}'
     )
     assert module.resolved_skills(first) != module.resolved_skills(moved)
+    # The lock names the former organisation, as a stored result does.
     assert module.resolved_skills(first) == {
-        "netresearch/typo3-extension-upgrade-skill": "a" * 40
+        "lufox-digital/typo3-extension-upgrade-skill": "a" * 40
     }
     # No lock at all is not a claim that the refs agree — and it must not be
     # `{}`, or two unreadable jobs would compare equal and the check would pass
